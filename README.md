@@ -22,6 +22,8 @@ After a Moonraker restart Fluidd shows a Spoolman panel, and the filament a
 print uses is booked to the *active* spool. That much works without this
 plugin, with one active spool chosen by hand.
 
+Fluidd's live Spoolman updates are a websocket from the browser straight to the Spoolman server. If Spoolman refuses it (its log says "untrusted origin"), add the Fluidd address to the Spoolman server's environment: `SPOOLMAN_CORS_ORIGIN=http://<fluidd-address>`.
+
 ## 2. Install the plugin
 
 On the printer's touch screen: **Settings > Plugins**, then **Install**
