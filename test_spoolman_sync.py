@@ -166,7 +166,9 @@ class KlippyAPIs:
         if "COLOR" in p:
             m["color"] = "#" + p["COLOR"].upper()
         if "TEMP" in p:
-            m["temp"] = float(p["TEMP"])
+            # Empty clears it: ifs_materials then shows the type's default
+            m["temp"] = float(p["TEMP"]) if p["TEMP"] else \
+                {"PLA": 220., "PETG": 250.}.get(m["type"])
         return "ok"
 
     def set_link(self, slot, sid):
@@ -284,6 +286,10 @@ async def main():
     check("slot_command: only the known values, all of them",
           M.slot_command(2, {"type": "PETG", "color": "7B1FA2"},
                          {"type": "PLA", "color": "#7B1FA2", "temp": 220.})
+          == "IFS_SET_MATERIAL SLOT=2 TYPE=PETG COLOR=7B1FA2 TEMP=")
+    check("slot_command: same type, no spool temperature: TEMP kept",
+          M.slot_command(2, {"type": "PETG", "color": "7B1FA2"},
+                         {"type": "PETG", "color": "#1A1A1A", "temp": 240.})
           == "IFS_SET_MATERIAL SLOT=2 TYPE=PETG COLOR=7B1FA2")
     check("Spoolman URLs as Moonraker reads [spoolman] server",
           M.spoolman_urls("192.168.1.10:7912/")

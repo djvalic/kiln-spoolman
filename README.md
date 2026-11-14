@@ -74,8 +74,10 @@ Spoolman, the same as `IFS_SET_MATERIAL` would set it:
 | Temperature | Extruder temperature | Not set, or outside 150-350 °C |
 
 A value that isn't used leaves that part of the slot as it was (the
-reason is in `moonraker.log`). The slot is only written when it differs
-from the spool.
+reason is in `moonraker.log`). One exception: when the type changes and
+the filament has no extruder temperature, the slot's own temperature is
+cleared, so the new type's default applies (PETG 250 °C, not the 220 °C a
+PLA slot had). The slot is only written when it differs from the spool.
 
 This happens when Klipper starts or restarts, when you link a slot
 (`SPOOLMAN_SET_SLOT`), when Moonraker (re)connects to Spoolman, and right

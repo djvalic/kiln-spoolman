@@ -8,7 +8,8 @@
 #   COLOR  filament.color_hex; for a multicolour filament the first of
 #          multi_color_hexes (sent as bare hex: Klipper reads '#' as a
 #          comment)
-#   TEMP   filament.settings_extruder_temp, when it is 150-350
+#   TEMP   filament.settings_extruder_temp, when it is 150-350; not set
+#          and the type changes: cleared (the new type's default applies)
 #
 # A value that is not set or can't be used leaves that part of the slot
 # as it is (logged once). IFS_SET_MATERIAL is sent only when the slot
@@ -162,6 +163,12 @@ def slot_command(slot: int, ident: Dict[str, Any],
         parts.append("COLOR=%s" % (ident["color"],))
     if "temp" in ident:
         parts.append("TEMP=%s" % (fmt_temp(ident["temp"]),))
+    elif "type" in ident and \
+            str(cur.get("type") or "").upper() != ident["type"]:
+        # A new type and no spool temperature: an empty TEMP clears the
+        # slot's own one, so the new type's default applies (PLA's 220
+        # would stay on a PETG slot otherwise)
+        parts.append("TEMP=")
     return " ".join(parts)
 
 
