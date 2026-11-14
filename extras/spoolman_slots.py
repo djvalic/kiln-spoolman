@@ -6,7 +6,9 @@
 # Moonraker's active spool (remote method spoolman_set_active_spool, from
 # Moonraker's [spoolman]); emptying the nozzle clears it. While no slot
 # has a spool, the active spool is left alone. SPOOLMAN_SLOTS lists them;
-# printer.spoolman_slots.slots holds them ("1"-"4": id or null).
+# printer.spoolman_slots.slots holds them ("1"-"4": id or null). The
+# plugin's Moonraker component (moonraker/components/spoolman_slots.py)
+# watches that object and gives a linked slot its spool's material.
 #
 # This file may be distributed under the terms of the GNU GPLv3 license.
 import logging
