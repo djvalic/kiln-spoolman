@@ -38,8 +38,10 @@ class SpoolmanSlots:
             self.spools = [s if isinstance(s, int) and not isinstance(s, bool)
                            and s > 0 else None for s in v]
 
-    def _activate(self, slot):
-        if not any(self.spools):
+    def _activate(self, slot, force=False):
+        # force: the loaded slot's own spool was just changed or cleared,
+        # so the active spool follows even when no slot has a spool left
+        if not force and not any(self.spools):
             return
         sid = self.spools[slot - 1] if slot else None
         webhooks = self.printer.lookup_object('webhooks')
@@ -62,6 +64,7 @@ class SpoolmanSlots:
             raise gcmd.error("SPOOLMAN_SET_SLOT: bad SPOOL '%s'" % (raw,))
         if sid is not None and sid <= 0:
             raise gcmd.error("SPOOLMAN_SET_SLOT: bad SPOOL '%s'" % (raw,))
+        old = self.spools[slot - 1]
         self.spools[slot - 1] = sid
         if self.printer.lookup_object('save_variables', None) is not None:
             self.gcode.run_script_from_command(
@@ -69,7 +72,7 @@ class SpoolmanSlots:
                                                             self.spools))
         ifs = self.printer.lookup_object('ifs', None)
         if ifs is not None and ifs.get_status(0.)['channel'] == slot:
-            self._activate(slot)
+            self._activate(slot, force=old is not None)
         gcmd.respond_info("Spoolman: slot %d -> %s" % (
             slot, "spool %d" % sid if sid else "no spool"))
 

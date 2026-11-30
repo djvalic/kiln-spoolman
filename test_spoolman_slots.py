@@ -131,6 +131,14 @@ check("loaded from variables", m.spools == [5, None, 7, None])
 g.cmds["SPOOLMAN_SET_SLOT"](GCmd(SLOT=3, SPOOL="9"))
 check("setting the loaded slot activates it at once",
       wh.calls == [("spoolman_set_active_spool", {"spool_id": 9})])
+p, m, g, wh = setup(saved={"spoolman_slots": [None, None, 7, None]}, channel=3)
+g.cmds["SPOOLMAN_SET_SLOT"](GCmd(SLOT=3, SPOOL=""))
+check("clearing the loaded slot, the only one with a spool: active spool cleared",
+      wh.calls == [("spoolman_set_active_spool", {"spool_id": None})])
+p, m, g, wh = setup(channel=3)
+g.cmds["SPOOLMAN_SET_SLOT"](GCmd(SLOT=3, SPOOL=""))
+check("clearing a loaded slot that had no spool: active spool left alone",
+      wh.calls == [])
 p, m, g, wh = setup(saved={"spoolman_slots": [5, 6, 7, 8]}, fail=True)
 p.h["ifs:loaded"](1)
 check("Moonraker without [spoolman]: no error", True)

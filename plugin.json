@@ -1,7 +1,7 @@
 {
   "name": "spoolman",
   "description": "Spoolman: one spool per IFS slot, the loaded slot's spool is the active one, a linked slot takes its spool's material",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": "djvalic",
   "url": "https://github.com/djvalic/kiln-spoolman",
   "requires_os": "1.3",
